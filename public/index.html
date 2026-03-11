@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Receptionist Pro - 24/7 Intelligent Call Handling</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white">
+  <!-- Hero Section -->
+  <nav class="fixed w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <i class="fas fa-robot text-3xl text-purple-400"></i>
+          <span class="text-xl font-bold">AI Receptionist Pro</span>
+        </div>
+        <div class="space-x-4">
+          <a href="#features" class="hover:text-purple-400 transition">Features</a>
+          <a href="#pricing" class="hover:text-purple-400 transition">Pricing</a>
+          <a href="/dashboard" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition">Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="gradient-bg min-h-screen flex items-center pt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+            Your 24/7 AI <span class="text-purple-300">Receptionist</span>
+          </h1>
+          <p class="text-xl text-purple-100 mb-8">
+            Never miss a call again. Our AI handles calls, books appointments, and answers questions — all while you focus on running your business.
+          </p>
+          <div class="flex space-x-4">
+            <a href="/dashboard" class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-purple-50 transition text-lg">
+              Start Free Trial
+            </a>
+            <a href="#demo" class="glass px-8 py-4 rounded-lg font-semibold hover:bg-white/20 transition text-lg">
+              <i class="fas fa-play mr-2"></i> Watch Demo
+            </a>
+          </div>
+          <div class="mt-12 flex items-center space-x-8 text-purple-200">
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-phone"></i>
+              <span>Unlimited Calls</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-calendar-check"></i>
+              <span>Auto Booking</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-brain"></i>
+              <span>Powered by OpenClaw</span>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="glass rounded-2xl p-8 animate-float">
+            <div class="flex items-center space-x-4 mb-6">
+              <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-phone-alt text-white"></i>
+              </div>
+              <div>
+                <div class="font-semibold">Incoming Call...</div>
+                <div class="text-sm text-purple-200">+1 (555) 123-4567</div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="bg-white/10 rounded-lg p-4">
+                <div class="text-sm text-purple-200 mb-1">AI Receptionist</div>
+                <div>"Thank you for calling! How can I help you today?"</div>
+              </div>
+              <div class="bg-purple-600/50 rounded-lg p-4">
+                <div class="text-sm text-purple-200 mb-1">Caller</div>
+                <div>"I'd like to book an appointment for next week"</div>
+              </div>
+              <div class="bg-white/10 rounded-lg p-4">
+                <div class="text-sm text-purple-200 mb-1">AI Receptionist</div>
+                <div>"Perfect! I have availability on Tuesday at 2 PM or Wednesday at 10 AM. Which works better?"</div>
+              </div>
+              <div class="flex items-center justify-center space-x-2 text-green-400 mt-4">
+                <i class="fas fa-check-circle"></i>
+                <span>Appointment Booked Automatically</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-20 bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Everything You Need</h2>
+        <p class="text-xl text-gray-400">Professional call handling powered by cutting-edge AI</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-900 rounded-xl p-8 hover:transform hover:scale-105 transition">
+          <div class="w-14 h-14 bg-purple-600 rounded-lg flex items-center justify-center mb-6">
+            <i class="fas fa-phone-volume text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">24/7 Call Answering</h3>
+          <p class="text-gray-400">Never miss a call. Our AI handles unlimited calls simultaneously, day or night.</p>
+        </div>
+        <div class="bg-gray-900 rounded-xl p-8 hover:transform hover:scale-105 transition">
+          <div class="w-14 h-14 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+            <i class="fas fa-calendar-check text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Smart Booking</h3>
+          <p class="text-gray-400">Automatically schedule appointments based on your real-time availability.</p>
+        </div>
+        <div class="bg-gray-900 rounded-xl p-8 hover:transform hover:scale-105 transition">
+          <div class="w-14 h-14 bg-green-600 rounded-lg flex items-center justify-center mb-6">
+            <i class="fas fa-brain text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Context-Aware AI</h3>
+          <p class="text-gray-400">Powered by OpenClaw. Understands context, remembers preferences, learns over time.</p>
+        </div>
+        <div class="bg-gray-900 rounded-xl p-8 hover:transform hover:scale-105 transition">
+          <div class="w-14 h-14 bg-yellow-600 rounded-lg flex items-center justify-center mb-6">
+            <i class="fas fa-chart-line text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Analytics Dashboard</h3>
+          <p class="text-gray-400">Track call volume, conversion rates, and customer satisfaction in real-time.</p>
+        </div>
+        <div class="bg-gray-900 rounded-xl p-8 hover:transform hover:scale-105 transition">
+          <div class="w-14 h-14 bg-red-600 rounded-lg flex items-center justify-center mb-6">
+            <i class="fas fa-plug text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Easy Integrations</h3>
+          <p class="text-gray-400">Connect with Google Calendar, CRM systems, Slack, WhatsApp, and more.</p>
+        </div>
+        <div class="bg-gray-900 rounded-xl p-8 hover:transform hover:scale-105 transition">
+          <div class="w-14 h-14 bg-pink-600 rounded-lg flex items-center justify-center mb-6">
+            <i class="fas fa-headset text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Human Handoff</h3>
+          <p class="text-gray-400">Seamlessly transfer complex calls to human staff when needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
+        <p class="text-xl text-gray-400">Choose the plan that fits your business</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Starter -->
+        <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+          <h3 class="text-2xl font-bold mb-2">Starter</h3>
+          <p class="text-gray-400 mb-6">Perfect for small businesses</p>
+          <div class="text-4xl font-bold mb-6">$99<span class="text-lg text-gray-400 font-normal">/month</span></div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Up to 500 calls/month</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Basic appointment booking</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Email support</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Basic analytics</span>
+            </li>
+          </ul>
+          <a href="/dashboard" class="block text-center bg-gray-700 hover:bg-gray-600 py-3 rounded-lg font-semibold transition">Get Started</a>
+        </div>
+
+        <!-- Professional -->
+        <div class="bg-gradient-to-b from-purple-600 to-purple-800 rounded-2xl p-8 transform scale-105">
+          <div class="text-sm bg-white/20 inline-block px-3 py-1 rounded-full mb-4">Most Popular</div>
+          <h3 class="text-2xl font-bold mb-2">Professional</h3>
+          <p class="text-purple-200 mb-6">For growing businesses</p>
+          <div class="text-4xl font-bold mb-6">$249<span class="text-lg text-purple-200 font-normal">/month</span></div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-white"></i>
+              <span>Unlimited calls</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-white"></i>
+              <span>Advanced booking & CRM</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-white"></i>
+              <span>Priority support</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-white"></i>
+              <span>Advanced analytics</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-white"></i>
+              <span>Custom integrations</span>
+            </li>
+          </ul>
+          <a href="/dashboard" class="block text-center bg-white text-purple-600 hover:bg-purple-50 py-3 rounded-lg font-semibold transition">Start Free Trial</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+          <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+          <p class="text-gray-400 mb-6">For large organizations</p>
+          <div class="text-4xl font-bold mb-6">$499<span class="text-lg text-gray-400 font-normal">/month</span></div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Everything in Professional</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Multi-location support</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Dedicated account manager</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Custom AI training</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check text-green-500"></i>
+              <span>SLA guarantee</span>
+            </li>
+          </ul>
+          <a href="/dashboard" class="block text-center bg-gray-700 hover:bg-gray-600 py-3 rounded-lg font-semibold transition">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="gradient-bg py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl font-bold mb-6">Ready to Transform Your Business?</h2>
+      <p class="text-xl text-purple-100 mb-8">Join hundreds of businesses using AI Receptionist Pro to handle calls 24/7</p>
+      <div class="flex justify-center space-x-4">
+        <a href="/dashboard" class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-purple-50 transition text-lg">
+          Start Your 14-Day Free Trial
+        </a>
+      </div>
+      <p class="mt-4 text-purple-200 text-sm">No credit card required • Cancel anytime</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 py-12 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+          <i class="fas fa-robot text-2xl text-purple-400"></i>
+          <span class="font-bold">AI Receptionist Pro</span>
+        </div>
+        <div class="text-gray-400 text-sm">
+          &copy; 2026 AI Receptionist Pro. Powered by OpenClaw.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
