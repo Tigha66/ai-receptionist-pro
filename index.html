@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Receptionist Pro</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+    .header { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 20px; text-align: center; color: white; }
+    .header h1 { font-size: 2rem; margin-bottom: 5px; }
+    .header p { opacity: 0.8; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+    .stat-card { background: white; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+    .stat-card .number { font-size: 2.5rem; font-weight: bold; color: #667eea; }
+    .stat-card .label { color: #666; margin-top: 5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+    .card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+    .card h3 { margin-bottom: 16px; color: #333; display: flex; align-items: center; gap: 8px; }
+    .card h3 .icon { font-size: 1.5rem; }
+    .list { max-height: 400px; overflow-y: auto; }
+    .item { padding: 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+    .item:last-child { border-bottom: none; }
+    .item .info { flex: 1; }
+    .item .name { font-weight: 600; color: #333; }
+    .item .meta { font-size: 0.85rem; color: #888; margin-top: 4px; }
+    .item .status { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .status.answered { background: #d4edda; color: #155724; }
+    .status.missed { background: #f8d7da; color: #721c24; }
+    .status.confirmed { background: #d1ecf1; color: #0c5460; }
+    .btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 1rem; margin: 4px; }
+    .btn:hover { opacity: 0.9; }
+    .form { display: flex; flex-direction: column; gap: 12px; }
+    .form input, .form select, .form textarea { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+    .form textarea { resize: vertical; min-height: 80px; }
+    .empty { text-align: center; color: #888; padding: 40px; }
+    .badge { display: inline-block; padding: 4px 8px; background: #667eea; color: white; border-radius: 4px; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📞 AI Receptionist Pro</h1>
+    <p>Intelligent Call Handling & Appointment Scheduling</p>
+  </div>
+  
+  <div class="container">
+    <div class="stats" id="stats">
+      <div class="stat-card"><div class="number" id="totalCalls">0</div><div class="label">Total Calls</div></div>
+      <div class="stat-card"><div class="number" id="missedCalls">0</div><div class="label">Missed</div></div>
+      <div class="stat-card"><div class="number" id="appointments">0</div><div class="label">Appointments</div></div>
+      <div class="stat-card"><div class="number" id="messages">0</div><div class="label">Messages</div></div>
+    </div>
+    
+    <div class="grid">
+      <div class="card">
+        <h3><span class="icon">📞</span> Recent Calls</h3>
+        <div class="list" id="callsList"><div class="empty">No calls yet</div></div>
+      </div>
+      
+      <div class="card">
+        <h3><span class="icon">📅</span> Appointments</h3>
+        <div class="list" id="appointmentsList"><div class="empty">No appointments</div></div>
+      </div>
+      
+      <div class="card">
+        <h3><span class="icon">💬</span> Messages</h3>
+        <div class="list" id="messagesList"><div class="empty">No messages</div></div>
+      </div>
+      
+      <div class="card">
+        <h3><span class="icon">➕</span> Quick Actions</h3>
+        <div class="form">
+          <input type="text" id="callerName" placeholder="Caller Name">
+          <input type="tel" id="callerPhone" placeholder="Phone Number">
+          <select id="callStatus"><option value="answered">Answered</option><option value="missed">Missed</option></select>
+          <button class="btn" onclick="addCall()">Log Call</button>
+          <hr style="border:0;border-top:1px solid #eee;margin:10px 0">
+          <input type="text" id="apptName" placeholder="Client Name">
+          <input type="date" id="apptDate">
+          <input type="time" id="apptTime">
+          <input type="text" id="apptService" placeholder="Service">
+          <button class="btn" onclick="addAppointment()">Schedule Appointment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    const API = window.location.origin;
+    
+    async function loadStats() {
+      const res = await fetch(API + '/api/stats');
+      const data = await res.json();
+      document.getElementById('totalCalls').textContent = data.totalCalls;
+      document.getElementById('missedCalls').textContent = data.missedCalls;
+      document.getElementById('appointments').textContent = data.appointments;
+      document.getElementById('messages').textContent = data.messages;
+    }
+    
+    async function loadCalls() {
+      const res = await fetch(API + '/api/calls');
+      const data = await res.json();
+      const list = document.getElementById('callsList');
+      if (data.calls.length === 0) {
+        list.innerHTML = '<div class="empty">No calls yet</div>';
+        return;
+      }
+      list.innerHTML = data.calls.slice(0, 10).map(c => `
+        <div class="item">
+          <div class="info">
+            <div class="name">${c.from}</div>
+            <div class="meta">${c.to} • ${new Date(c.timestamp).toLocaleString()}</div>
+          </div>
+          <span class="status ${c.status}">${c.status}</span>
+        </div>
+      `).join('');
+    }
+    
+    async function loadAppointments() {
+      const res = await fetch(API + '/api/appointments');
+      const data = await res.json();
+      const list = document.getElementById('appointmentsList');
+      if (data.appointments.length === 0) {
+        list.innerHTML = '<div class="empty">No appointments</div>';
+        return;
+      }
+      list.innerHTML = data.appointments.map(a => `
+        <div class="item">
+          <div class="info">
+            <div class="name">${a.name}</div>
+            <div class="meta">${a.date} at ${a.time} • ${a.service}</div>
+          </div>
+          <span class="status confirmed">${a.status}</span>
+        </div>
+      `).join('');
+    }
+    
+    async function loadMessages() {
+      const res = await fetch(API + '/api/messages');
+      const data = await res.json();
+      const list = document.getElementById('messagesList');
+      if (data.messages.length === 0) {
+        list.innerHTML = '<div class="empty">No messages</div>';
+        return;
+      }
+      list.innerHTML = data.messages.slice(0, 10).map(m => `
+        <div class="item">
+          <div class="info">
+            <div class="name">${m.from}</div>
+            <div class="meta">${m.content}</div>
+          </div>
+          <div class="meta">${new Date(m.timestamp).toLocaleString()}</div>
+        </div>
+      `).join('');
+    }
+    
+    async function addCall() {
+      await fetch(API + '/api/call', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          from: document.getElementById('callerPhone').value,
+          status: document.getElementById('callStatus').value,
+          duration: Math.floor(Math.random() * 300)
+        })
+      });
+      loadStats(); loadCalls();
+      document.getElementById('callerPhone').value = '';
+    }
+    
+    async function addAppointment() {
+      await fetch(API + '/api/appointment', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: document.getElementById('apptName').value,
+          date: document.getElementById('apptDate').value,
+          time: document.getElementById('apptTime').value,
+          service: document.getElementById('apptService').value
+        })
+      });
+      loadStats(); loadAppointments();
+      document.getElementById('apptName').value = '';
+      document.getElementById('apptDate').value = '';
+      document.getElementById('apptTime').value = '';
+      document.getElementById('apptService').value = '';
+    }
+    
+    setInterval(() => { loadStats(); loadCalls(); loadAppointments(); loadMessages(); }, 5000);
+    loadStats(); loadCalls(); loadAppointments(); loadMessages();
+  </script>
+</body>
+</html>
