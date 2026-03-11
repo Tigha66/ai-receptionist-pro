@@ -2,11 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#8b5cf6">
+  <meta name="description" content="AI Receptionist Dashboard - Manage calls and appointments">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI Receptionist">
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+  <link rel="manifest" href="/manifest.json">
   <title>Dashboard - AI Receptionist Pro</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <style>
+    .sidebar-active { background: rgba(139, 92, 246, 0.2); border-left: 3px solid #8b5cf6; }
+    .stat-card { transition: transform 0.2s; }
+    .stat-card:hover { transform: translateY(-2px); }
+    /* PWA Install Banner */
+    .install-banner {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem;
+      z-index: 1000;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+    }
+    .install-banner.show { display: block; }
+  </style>
   <style>
     .sidebar-active { background: rgba(139, 92, 246, 0.2); border-left: 3px solid #8b5cf6; }
     .stat-card { transition: transform 0.2s; }
@@ -415,13 +440,122 @@
     let currentBusiness = 'demo';
     const API_BASE = '/api';
 
+    // PWA Install Prompt State
+    let deferredPrompt;
+    let isInstalled = false;
+
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       updateTime();
       setInterval(updateTime, 1000);
       connectSocket();
       loadDashboardData();
+      setupPWA();
     });
+
+    // PWA Setup
+    function setupPWA() {
+      // Register Service Worker
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('SW registered:', registration.scope);
+            
+            // Check for updates periodically
+            setInterval(() => {
+              registration.update();
+            }, 60 * 60 * 1000); // Check every hour
+          })
+          .catch((error) => {
+            console.log('SW registration failed:', error);
+          });
+      }
+
+      // Listen for install prompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        showInstallBanner();
+      });
+
+      // Handle install success
+      window.addEventListener('appinstalled', () => {
+        console.log('PWA installed successfully');
+        hideInstallBanner();
+        isInstalled = true;
+      });
+
+      // Check if already installed
+      if (window.matchMedia('(display-mode: standalone)').matches) {
+        isInstalled = true;
+      }
+    }
+
+    // Show install banner
+    function showInstallBanner() {
+      const banner = document.createElement('div');
+      banner.id = 'install-banner';
+      banner.className = 'install-banner show';
+      banner.innerHTML = `
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+              <i class="fas fa-robot text-2xl text-white"></i>
+            </div>
+            <div class="text-white">
+              <div class="font-bold">Install AI Receptionist</div>
+              <div class="text-sm text-purple-200">Get quick access from your home screen</div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button onclick="installApp()" class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-purple-50 transition">
+              <i class="fas fa-download mr-2"></i> Install
+            </button>
+            <button onclick="hideInstallBanner()" class="text-white/60 hover:text-white transition">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(banner);
+    }
+
+    // Hide install banner
+    function hideInstallBanner() {
+      const banner = document.getElementById('install-banner');
+      if (banner) {
+        banner.remove();
+      }
+    }
+
+    // Install app
+    async function installApp() {
+      if (!deferredPrompt) return;
+      
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      
+      if (outcome === 'accepted') {
+        console.log('User accepted the install prompt');
+      }
+      
+      hideInstallBanner();
+      deferredPrompt = null;
+    }
+
+    // Request notification permission
+    function requestNotificationPermission() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then((permission) => {
+          console.log('Notification permission:', permission);
+        });
+      }
+    }
+
+    // Call this when user interacts with the app
+    document.addEventListener('click', () => {
+      requestNotificationPermission();
+    }, { once: true });
 
     // Update time display
     function updateTime() {
